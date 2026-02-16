@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জ্ঞান তরী</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7f7f8;
+            --bg-tertiary: #ececee;
+            --text-primary: #1f1f1f;
+            --text-secondary: #696969;
+            --text-tertiary: #999999;
+            --border-color: #e5e5e5;
+            --accent-color: #c96a42;
+            --accent-hover: #b35d3a;
+            --card-hover: #f0f0f0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #c96a42 0%, #e07a4f 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 48px 24px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .welcome h1 {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .welcome p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Search Bar */
+        .search-section {
+            margin-bottom: 32px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 48px 14px 20px;
+            font-size: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(201, 106, 66, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .category-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .category-card:hover {
+            background: var(--card-hover);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .category-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .category-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .category-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .category-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Resources View */
+        .resources-view {
+            display: none;
+        }
+
+        .resources-view.active {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .resource-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .resource-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .resource-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .resource-badge {
+            padding: 4px 10px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .resource-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .resource-btn {
+            padding: 8px 16px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .resource-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .resource-btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .resource-btn-secondary:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Chat Section */
+        .chat-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 48px;
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-messages {
+            padding: 24px;
+            height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-author {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .message-text {
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .message.user .message-avatar {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .message.assistant .message-avatar {
+            background: var(--bg-secondary);
+        }
+
+        .chat-input-wrapper {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            resize: none;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(201, 106, 66, 0.1);
+        }
+
+        .send-btn {
+            padding: 12px 24px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .send-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            .welcome h1 {
+                font-size: 32px;
+            }
+
+            .welcome p {
+                font-size: 16px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resource-header {
+                flex-direction: column;
+            }
+
+            .chat-input-wrapper {
+                flex-direction: column;
+            }
+
+            .send-btn {
+                width: 100%;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🚤</div>
+                <span>জ্ঞান তরী</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn">সাহায্য</button>
+                <button class="btn-primary btn">নতুন চ্যাট</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome">
+            <h1>জ্ঞান তরীতে স্বাগতম</h1>
+            <p>অফলাইন শিক্ষার ডিজিটাল সম্ভার। যেকোনো বিষয়ে শিখুন, প্রশ্ন করুন এবং জ্ঞান অর্জন করুন।</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">৫০০০+</div>
+                <div class="stat-label">ভিডিও লেসন</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">৫০০+</div>
+                <div class="stat-label">পিডিএফ বই</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">২০০০+</div>
+                <div class="stat-label">ইন্টারেক্টিভ কুইজ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">১০০+</div>
+                <div class="stat-label">শিক্ষার্থী</div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput"
+                    placeholder="যেকোনো বিষয় খুঁজুন..."
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Categories View -->
+        <div id="categoriesView">
+            <h2 class="section-title">বিষয়সমূহ</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="showResources('bangla')">
+                    <span class="category-icon">📚</span>
+                    <h3 class="category-title">বাংলা</h3>
+                    <p class="category-desc">বাংলা ব্যাকরণ, সাহিত্য, রচনা এবং আরও অনেক কিছু</p>
+                    <div class="category-meta">
+                        <span>📹 ২৮টি ভিডিও</span>
+                        <span>📄 ১২টি বই</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showResources('english')">
+                    <span class="category-icon">🔤</span>
+                    <h3 class="category-title">ইংরেজি</h3>
+                    <p class="category-desc">Grammar, Vocabulary, Speaking এবং Writing</p>
+                    <div class="category-meta">
+                        <span>📹 ৩২টি ভিডিও</span>
+                        <span>📄 ১০টি বই</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showResources('math')">
+                    <span class="category-icon">🔢</span>
+                    <h3 class="category-title">গণিত</h3>
+                    <p class="category-desc">পাটিগণিত, বীজগণিত, জ্যামিতি এবং ক্যালকুলাস</p>
+                    <div class="category-meta">
+                        <span>📹 ৪৫টি ভিডিও</span>
+                        <span>📄 ১৫টি বই</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showResources('science')">
+                    <span class="category-icon">🔬</span>
+                    <h3 class="category-title">বিজ্ঞান</h3>
+                    <p class="category-desc">পদার্থবিজ্ঞান, রসায়ন এবং জীববিজ্ঞান</p>
+                    <div class="category-meta">
+                        <span>📹 ৩৮টি ভিডিও</span>
+                        <span>📄 ১৩টি বই</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showResources('history')">
+                    <span class="category-icon">🏛️</span>
+                    <h3 class="category-title">ইতিহাস</h3>
+                    <p class="category-desc">বাংলাদেশের ইতিহাস এবং বিশ্ব ইতিহাস</p>
+                    <div class="category-meta">
+                        <span>📹 ২৪টি ভিডিও</span>
+                        <span>📄 ৯টি বই</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showResources('tech')">
+                    <span class="category-icon">💻</span>
+                    <h3 class="category-title">প্রযুক্তি</h3>
+                    <p class="category-desc">কম্পিউটার, প্রোগ্রামিং এবং ইন্টারনেট</p>
+                    <div class="category-meta">
+                        <span>📹 ৩৫টি ভিডিও</span>
+                        <span>📄 ১১টি বই</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources View -->
+        <div id="resourcesView" class="resources-view">
+            <button class="back-btn" onclick="showCategories()">
+                ← ফিরে যান
+            </button>
+            <h2 class="section-title" id="resourceTitle"></h2>
+            <div class="resource-list" id="resourceList"></div>
+        </div>
+
+        <!-- Chat Section -->
+        <div class="chat-section">
+            <div class="chat-header">
+                <h3 class="chat-title">Ai Tutor</h3>
+                <div class="chat-status">
+                    <span class="status-dot"></span>
+                    <span>অফলাইন মোড</span>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-author">জ্ঞান তরী AI</div>
+                        <div class="message-text">
+                            নমস্কার! আমি জ্ঞান তরীর AI সহায়ক। আপনার যেকোনো প্রশ্ন করতে পারেন। আমি বাংলা, ইংরেজি, গণিত, বিজ্ঞান, ইতিহাস এবং প্রযুক্তি বিষয়ে সাহায্য করতে পারি।
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-wrapper">
+                <textarea 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="আপনার প্রশ্ন লিখুন..."
+                    rows="1"
+                ></textarea>
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Resources data
+        const resources = {
+            bangla: [
+                { title: 'বাংলা ব্যাকরণ - পূর্ণাঙ্গ কোর্স', type: 'ভিডিও', duration: '২ ঘণ্টা', size: '১.২ GB' },
+                { title: 'রবীন্দ্রনাথ ঠাকুরের কবিতা সংগ্রহ', type: 'পিডিএফ', pages: '১৫০ পৃষ্ঠা', size: '৩২ MB' },
+                { title: 'বাংলা রচনা লেখার কৌশল', type: 'ভিডিও', duration: '৪৫ মিনিট', size: '৬৮০ MB' },
+                { title: 'সন্ধি ও সমাস - ইন্টারেক্টিভ কুইজ', type: 'কুইজ', questions: '৫০টি প্রশ্ন', size: '৫ MB' }
+            ],
+            english: [
+                { title: 'English Grammar Complete Guide', type: 'ভিডিও', duration: '৩ ঘণ্টা', size: '১.৮ GB' },
+                { title: 'Vocabulary Building - 1000 Words', type: 'পিডিএফ', pages: '৮০ পৃষ্ঠা', size: '২৫ MB' },
+                { title: 'Spoken English for Beginners', type: 'ভিডিও', duration: '১.৫ ঘণ্টা', size: '১.১ GB' },
+                { title: 'Tenses Practice Quiz', type: 'কুইজ', questions: '৪০টি প্রশ্ন', size: '৮ MB' }
+            ],
+            math: [
+                { title: 'বীজগণিত - মৌলিক ধারণা', type: 'ভিডিও', duration: '২.৫ ঘণ্টা', size: '১.৫ GB' },
+                { title: 'জ্যামিতি সূত্র সংকলন', type: 'পিডিএফ', pages: '৬০ পৃষ্ঠা', size: '১৮ MB' },
+                { title: 'পাটিগণিত শর্টকাট টেকনিক', type: 'ভিডিও', duration: '১ ঘণ্টা', size: '৮৫০ MB' },
+                { title: 'গণিত অলিম্পিয়াড প্রস্তুতি', type: 'কুইজ', questions: '৬০টি প্রশ্ন', size: '১০ MB' }
+            ],
+            science: [
+                { title: 'পদার্থবিজ্ঞান - গতিবিদ্যা', type: 'ভিডিও', duration: '২ ঘণ্টা', size: '১.৩ GB' },
+                { title: 'রসায়ন - পর্যায় সারণী', type: 'পিডিএফ', pages: '৪০ পৃষ্ঠা', size: '১৫ MB' },
+                { title: 'জীববিজ্ঞান - কোষ বিদ্যা', type: 'ভিডিও', duration: '১.৫ ঘণ্টা', size: '১.১ GB' },
+                { title: 'বিজ্ঞান প্রশ্নোত্তর', type: 'কুইজ', questions: '৭০টি প্রশ্ন', size: '১২ MB' }
+            ],
+            history: [
+                { title: 'মুক্তিযুদ্ধের ইতিহাস', type: 'ভিডিও', duration: '৩ ঘণ্টা', size: '২.১ GB' },
+                { title: 'বাংলাদেশের ইতিহাস - সংক্ষিপ্ত', type: 'পিডিএফ', pages: '১০০ পৃষ্ঠা', size: '২৮ MB' },
+                { title: 'বিশ্ব সভ্যতার ইতিহাস', type: 'ভিডিও', duration: '২.৫ ঘণ্টা', size: '১.৭ GB' },
+                { title: 'ইতিহাস কুইজ - সাধারণ জ্ঞান', type: 'কুইজ', questions: '৫০টি প্রশ্ন', size: '৮ MB' }
+            ],
+            tech: [
+                { title: 'কম্পিউটার বেসিক কোর্স', type: 'ভিডিও', duration: '৪ ঘণ্টা', size: '২.৫ GB' },
+                { title: 'প্রোগ্রামিং শুরু করুন Python দিয়ে', type: 'পিডিএফ', pages: '১২০ পৃষ্ঠা', size: '৩৫ MB' },
+                { title: 'ওয়েব ডিজাইন - HTML ও CSS', type: 'ভিডিও', duration: '২ ঘণ্টা', size: '১.৪ GB' },
+                { title: 'প্রযুক্তি জ্ঞান যাচাই', type: 'কুইজ', questions: '৩০টি প্রশ্ন', size: '৬ MB' }
+            ]
+        };
+
+        const categoryTitles = {
+            bangla: '📚 বাংলা রিসোর্স',
+            english: '🔤 ইংরেজি রিসোর্স',
+            math: '🔢 গণিত রিসোর্স',
+            science: '🔬 বিজ্ঞান রিসোর্স',
+            history: '🏛️ ইতিহাস রিসোর্স',
+            tech: '💻 প্রযুক্তি রিসোর্স'
+        };
+
+        function showResources(category) {
+            document.getElementById('categoriesView').style.display = 'none';
+            document.getElementById('resourcesView').classList.add('active');
+            document.getElementById('resourceTitle').textContent = categoryTitles[category];
+
+            const resourceList = document.getElementById('resourceList');
+            resourceList.innerHTML = '';
+
+            resources[category].forEach(resource => {
+                const item = document.createElement('div');
+                item.className = 'resource-item';
+                item.innerHTML = `
+                    <div class="resource-header">
+                        <div class="resource-title">${resource.title}</div>
+                        <span class="resource-badge">${resource.type}</span>
+                    </div>
+                    <div class="resource-meta">
+                        <span>📊 ${resource.duration || resource.pages || resource.questions}</span>
+                        <span>💾 ${resource.size}</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="resource-btn" onclick="downloadResource('${resource.title}')">
+                            ডাউনলোড
+                        </button>
+                        <button class="resource-btn resource-btn-secondary">
+                            দেখুন
+                        </button>
+                    </div>
+                `;
+                resourceList.appendChild(item);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCategories() {
+            document.getElementById('categoriesView').style.display = 'block';
+            document.getElementById('resourcesView').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function downloadResource(title) {
+            addMessage('assistant', `"${title}" ডাউনলোড শুরু হচ্ছে। ফাইলটি আপনার ডিভাইসে সংরক্ষিত হবে।`);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.category-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage('user', message);
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage('assistant', response);
+            }, 1000);
+        }
+
+        function addMessage(sender, text) {
+            const chatMessages = document.getElementById('chatMessages');
+            const message = document.createElement('div');
+            message.className = `message ${sender}`;
+            
+            const avatar = sender === 'user' ? '👤' : '🤖';
+            const author = sender === 'user' ? 'আপনি' : 'জ্ঞান তরী AI';
+            
+            message.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    <div class="message-author">${author}</div>
+                    <div class="message-text">${text}</div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+      function getAIResponse(question) {
+    const lowerQ = question.toLowerCase();
+    
+    // বাংলা সম্পর্কিত প্রশ্ন
+    if (lowerQ.includes('গণিত') || lowerQ.includes('math')) {
+        return 'গণিত সম্পর্কে আপনার প্রশ্নের জন্য আমাদের গণিত বিভাগে যান। সেখানে বীজগণিত, জ্যামিতি এবং পাটিগণিতের ৪৫টি ভিডিও এবং ১৫টি পিডিএফ বই রয়েছে। বিশেষভাবে "বীজগণিত - মৌলিক ধারণা" এবং "গণিত অলিম্পিয়াড প্রস্তুতি" কোর্সগুলো দেখতে পারেন।';
+    } else if (lowerQ.includes('বাংলা') || lowerQ.includes('bangla')) {
+        return 'বাংলা শেখার জন্য আমাদের বাংলা বিভাগে ২৮টি ভিডিও এবং ১২টি পিডিএফ বই রয়েছে। "বাংলা ব্যাকরণ - পূর্ণাঙ্গ কোর্স" এবং "রবীন্দ্রনাথ ঠাকুরের কবিতা সংগ্রহ" খুবই জনপ্রিয়।';
+    } else if (lowerQ.includes('ইংরেজি') || lowerQ.includes('english')) {
+        return 'ইংরেজি শেখার জন্য আমাদের কাছে Grammar, Vocabulary এবং Spoken English এর ৩২টি ভিডিও এবং ১০টি পিডিএফ রয়েছে। "English Grammar Complete Guide" দিয়ে শুরু করতে পারেন।';
+    } else if (lowerQ.includes('বিজ্ঞান') || lowerQ.includes('science')) {
+        return 'বিজ্ঞান বিভাগে পদার্থবিজ্ঞান, রসায়ন এবং জীববিজ্ঞানের ৩৮টি ভিডিও এবং ১৩টি পিডিএফ রয়েছে। "পদার্থবিজ্ঞান - গতিবিদ্যা" এবং "জীববিজ্ঞান - কোষ বিদ্যা" কোর্সগুলো খুবই সহায়ক।';
+    } else if (lowerQ.includes('ইতিহাস') || lowerQ.includes('history')) {
+        return 'ইতিহাস সম্পর্কে জানতে আমাদের ২৪টি ভিডিও এবং ৯টি পিডিএফ রয়েছে। বিশেষভাবে "মুক্তিযুদ্ধের ইতিহাস" এবং "বিশ্ব সভ্যতার ইতিহাস" দেখতে পারেন।';
+    } else if (lowerQ.includes('প্রযুক্তি') || lowerQ.includes('tech') || lowerQ.includes('প্রোগ্রামিং')) {
+        return 'প্রযুক্তি এবং প্রোগ্রামিং শেখার জন্য আমাদের ৩৫টি ভিডিও এবং ১১টি পিডিএফ রয়েছে। "প্রোগ্রামিং শুরু করুন Python দিয়ে" এবং "ওয়েব ডিজাইন - HTML ও CSS" কোর্স দিয়ে শুরু করতে পারেন।';
+    }
+    
+    // বাংলা ব্যাকরণ
+    else if (lowerQ.includes('সন্ধি') || lowerQ.includes('sandhi')) {
+        return 'সন্ধি হলো দুটি বর্ণের মিলন। তিন ধরনের সন্ধি আছে: স্বরসন্ধি, ব্যঞ্জনসন্ধি এবং বিসর্গসন্ধি। আমাদের "সন্ধি ও সমাস" ভিডিওতে বিস্তারিত ব্যাখ্যা এবং উদাহরণ রয়েছে।';
+    } else if (lowerQ.includes('সমাস') || lowerQ.includes('samas')) {
+        return 'সমাস হলো একাধিক পদের একপদীকরণ। ছয় প্রকার সমাস: দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ, বহুব্রীহি, দ্বিগু এবং অব্যয়ীভাব। আমাদের কুইজে ৫০টি অনুশীলনী প্রশ্ন আছে।';
+    } else if (lowerQ.includes('কারক') || lowerQ.includes('karak')) {
+        return 'কারক ছয় প্রকার: কর্তা, কর্ম, করণ, সম্প্রদান, অপাদান এবং অধিকরণ। প্রতিটি কারকের সাথে বিভিন্ন বিভক্তি যুক্ত হয়। বিস্তারিত জানতে "বাংলা ব্যাকরণ" কোর্সটি দেখুন।';
+    } else if (lowerQ.includes('বিভক্তি') || lowerQ.includes('vibhakti')) {
+        return 'বিভক্তি হলো শব্দের সাথে যুক্ত প্রত্যয় যা কারক নির্দেশ করে। যেমন: কে, রে, এ, য়, তে ইত্যাদি। আমাদের ব্যাকরণ পিডিএফে সম্পূর্ণ তালিকা আছে।';
+    } else if (lowerQ.includes('উপসর্গ') || lowerQ.includes('prefix')) {
+        return 'উপসর্গ তিন ধরনের: বাংলা (অ, অনা, অঘা), সংস্কৃত (প্র, পরা, অপ) এবং বিদেশি (বে, হদ, গর)। উপসর্গ শব্দের আগে বসে অর্থের পরিবর্তন ঘটায়।';
+    } else if (lowerQ.includes('প্রত্যয়') || lowerQ.includes('suffix')) {
+        return 'প্রত্যয় দুই প্রকার: তদ্ধিত এবং কৃৎ প্রত্যয়। তদ্ধিত প্রত্যয় বিশেষ্য/বিশেষণ থেকে নতুন শব্দ তৈরি করে, আর কৃৎ প্রত্যয় ক্রিয়ামূল থেকে। উদাহরণসহ বিস্তারিত আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('পদ') || lowerQ.includes('parts of speech')) {
+        return 'বাংলায় পাঁচ প্রকার পদ: বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয় এবং ক্রিয়া। প্রতিটি পদের বিশেষ ভূমিকা এবং ব্যবহার আছে। বিস্তারিত "বাংলা ব্যাকরণ" কোর্সে পাবেন।';
+    } else if (lowerQ.includes('রচনা') || lowerQ.includes('essay')) {
+        return 'ভালো রচনা লেখার জন্য: ভূমিকা, মূল অংশ এবং উপসংহার থাকতে হবে। আমাদের "রচনা লেখার কৌশল" ভিডিওতে ৫০টি জনপ্রিয় রচনার নমুনা আছে।';
+    } else if (lowerQ.includes('পত্র') || lowerQ.includes('letter')) {
+        return 'পত্র দুই ধরনের: ব্যক্তিগত এবং দাপ্তরিক। প্রতিটির ফরম্যাট আলাদা। আমাদের পিডিএফে বিভিন্ন ধরনের পত্রের নমুনা দেওয়া আছে।';
+    } else if (lowerQ.includes('প্রবন্ধ') || lowerQ.includes('article')) {
+        return 'প্রবন্ধ লেখার সময় বিষয়বস্তু স্পষ্ট, যুক্তিপূর্ণ এবং সুসংগঠিত হতে হবে। আমাদের রচনা সংকলনে ১০০+ প্রবন্ধের নমুনা আছে।';
+    }
+    
+    // ইংরেজি গ্রামার
+    else if (lowerQ.includes('tense') || lowerQ.includes('টেন্স')) {
+        return 'ইংরেজিতে ১২টি Tense আছে: Present (Simple, Continuous, Perfect, Perfect Continuous), Past এবং Future এর একই রূপ। আমাদের "Tenses Practice Quiz" এ ৮০টি প্রশ্ন আছে।';
+    } else if (lowerQ.includes('voice') || lowerQ.includes('বাচ্য')) {
+        return 'Voice দুই প্রকার: Active এবং Passive। Active voice এ subject কাজ করে, Passive voice এ subject এর উপর কাজ হয়। রূপান্তরের নিয়ম আমাদের Grammar Guide এ আছে।';
+    } else if (lowerQ.includes('narration') || lowerQ.includes('বাক্য পরিবর্তন')) {
+        return 'Narration দুই প্রকার: Direct এবং Indirect Speech। পরিবর্তনের সময় Tense, Pronoun এবং Time/Place adverb বদলায়। বিস্তারিত নিয়ম আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('article') || lowerQ.includes('আর্টিকেল')) {
+        return 'Article তিন ধরনের: A, An (Indefinite) এবং The (Definite)। A ব্যবহার হয় consonant sound এ, An ব্যবহার হয় vowel sound এ। The নির্দিষ্ট কিছু বোঝাতে ব্যবহৃত হয়।';
+    } else if (lowerQ.includes('preposition') || lowerQ.includes('প্রিপজিশন')) {
+        return 'Preposition হলো সম্পর্ক নির্দেশক শব্দ। যেমন: in, on, at, by, for, with ইত্যাদি। Time, Place এবং Movement অনুযায়ী ব্যবহার ভিন্ন। আমাদের Vocabulary বইতে ৫০০+ উদাহরণ আছে।';
+    } else if (lowerQ.includes('vocabulary') || lowerQ.includes('শব্দভান্ডার')) {
+        return 'শব্দভান্ডার বাড়ানোর জন্য নিয়মিত পড়া এবং অনুশীলন জরুরি। আমাদের "Vocabulary Building - 1000 Words" বইতে প্রতিদিন ২০টি নতুন শব্দ শেখার পদ্ধতি আছে।';
+    } else if (lowerQ.includes('idiom') || lowerQ.includes('বাগধারা')) {
+        return 'Idioms হলো বিশেষ অর্থবহ বাক্যাংশ। যেমন: "Break the ice", "Hit the nail on the head"। আমাদের কোর্সে ২০০+ জনপ্রিয় Idioms এর অর্থ এবং ব্যবহার আছে।';
+    } else if (lowerQ.includes('phrase') || lowerQ.includes('বাক্যাংশ')) {
+        return 'Phrase হলো শব্দ সমষ্টি যার নিজস্ব অর্থ আছে কিন্তু পূর্ণ বাক্য নয়। Noun phrase, Verb phrase, Adjective phrase ইত্যাদি আছে।';
+    } else if (lowerQ.includes('clause') || lowerQ.includes('খণ্ড বাক্য')) {
+        return 'Clause এ Subject এবং Verb থাকে। Main Clause (স্বাধীন) এবং Subordinate Clause (পরাধীন) দুই ধরনের। Complex sentence এ এদের ব্যবহার হয়।';
+    } else if (lowerQ.includes('sentence') || lowerQ.includes('বাক্য')) {
+        return 'Sentence তিন প্রকার: Simple, Compound এবং Complex। Simple এ একটি clause, Compound এ দুই বা ততোধিক independent clause, Complex এ একটি main এবং এক বা একাধিক subordinate clause।';
+    }
+    
+    // গণিত
+    else if (lowerQ.includes('বীজগণিত') || lowerQ.includes('algebra')) {
+        return 'বীজগণিতে চলক, সমীকরণ, অসমতা, সূচক, লগারিদম এবং দ্বিঘাত সমীকরণ শেখানো হয়। আমাদের "বীজগণিত - মৌলিক ধারণা" কোর্সে ধাপে ধাপে ব্যাখ্যা আছে।';
+    } else if (lowerQ.includes('জ্যামিতি') || lowerQ.includes('geometry')) {
+        return 'জ্যামিতিতে রেখা, কোণ, ত্রিভুজ, চতুর্ভুজ, বৃত্ত এবং ঘনবস্তু নিয়ে আলোচনা হয়। সকল সূত্র এবং উপপাদ্য আমাদের "জ্যামিতি সূত্র সংকলন" পিডিএফে আছে।';
+    } else if (lowerQ.includes('ক্যালকুলাস') || lowerQ.includes('calculus')) {
+        return 'ক্যালকুলাসে অন্তরকলন (Differentiation) এবং সমাকলন (Integration) শেখানো হয়। Limits, Derivatives এবং Applications সহ বিস্তারিত আমাদের উচ্চতর গণিত কোর্সে আছে।';
+    } else if (lowerQ.includes('ত্রিকোণমিতি') || lowerQ.includes('trigonometry')) {
+        return 'ত্রিকোণমিতিতে sin, cos, tan এবং তাদের সম্পর্ক নিয়ে আলোচনা। সকল সূত্র, সাধারণ মান এবং সমাধান কৌশল আমাদের পিডিএফে পাবেন।';
+    } else if (lowerQ.includes('সমীকরণ') || lowerQ.includes('equation')) {
+        return 'সমীকরণ সমাধানের জন্য বিভিন্ন পদ্ধতি আছে: সরল সমীকরণ, একঘাত সমীকরণ, দ্বিঘাত সমীকরণ। প্রতিটির সমাধান কৌশল আমাদের কোর্সে শেখানো হয়েছে।';
+    } else if (lowerQ.includes('পরিসংখ্যান') || lowerQ.includes('statistics')) {
+        return 'পরিসংখ্যানে গড়, মধ্যক, প্রচুরক, পরিসর, বিচ্যুতি এবং সম্ভাব্যতা নিয়ে আলোচনা। Data analysis এর সকল পদ্ধতি আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('সম্ভাব্যতা') || lowerQ.includes('probability')) {
+        return 'সম্ভাব্যতা = অনুকূল ঘটনা / সম্পূর্ণ ঘটনা। Independent এবং Dependent events, Conditional probability সহ বিস্তারিত আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('সেট') || lowerQ.includes('set')) {
+        return 'সেট তত্ত্বে সমষ্টি, ছেদ, পার্থক্য এবং পূরক সেট নিয়ে আলোচনা। Venn diagram ব্যবহার করে সমস্যা সমাধান শেখানো হয়।';
+    } else if (lowerQ.includes('ম্যাট্রিক্স') || lowerQ.includes('matrix')) {
+        return 'ম্যাট্রিক্স যোগ, বিয়োগ, গুণ এবং নির্ণায়ক (Determinant) বের করার পদ্ধতি আমাদের উচ্চতর গণিত কোর্সে বিস্তারিত ব্যাখ্যা করা হয়েছে।';
+    } else if (lowerQ.includes('সূত্র') || lowerQ.includes('formula')) {
+        return 'গণিতের সকল গুরুত্বপূর্ণ সূত্র আমাদের "জ্যামিতি সূত্র সংকলন" এবং বীজগণিত পিডিএফে সংকলিত আছে। নিয়মিত অনুশীলনের জন্য কুইজ দিন।';
+    }
+    
+    // বিজ্ঞান - পদার্থবিজ্ঞান
+    else if (lowerQ.includes('নিউটন') || lowerQ.includes('newton')) {
+        return 'নিউটনের তিনটি সূত্র: ১) জড়তার সূত্র, ২) বল = ভর × ত্বরণ, ৩) ক্রিয়া-প্রতিক্রিয়া সূত্র। বিস্তারিত "পদার্থবিজ্ঞান - গতিবিদ্যা" কোর্সে আছে।';
+    } else if (lowerQ.includes('গতি') || lowerQ.includes('motion')) {
+        return 'গতি তিন প্রকার: সরলরেখা, বৃত্তাকার এবং পর্যাবৃত্ত গতি। বেগ, ত্বরণ এবং সরণ নিয়ে বিস্তারিত আমাদের পদার্থবিজ্ঞান কোর্সে আছে।';
+    } else if (lowerQ.includes('শক্তি') || lowerQ.includes('energy')) {
+        return 'শক্তি দুই প্রকার: গতিশক্তি এবং স্থিতিশক্তি। শক্তির সংরক্ষণশীলতা সূত্র অনুযায়ী শক্তি সৃষ্টি বা ধ্বংস হয় না, শুধু রূপান্তরিত হয়।';
+    } else if (lowerQ.includes('তাপ') || lowerQ.includes('heat')) {
+        return 'তাপ হলো এক ধরনের শক্তি। তাপমাত্রা, তাপ সঞ্চালন (পরিবহন, পরিচলন, বিকিরণ) এবং তাপগতিবিদ্যা নিয়ে বিস্তারিত আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('আলো') || lowerQ.includes('light')) {
+        return 'আলোর প্রতিফলন, প্রতিসরণ, বিচ্ছুরণ এবং ব্যতিচার নিয়ে আলোচনা। দর্পণ এবং লেন্সের সূত্র আমাদের পদার্থবিজ্ঞান পিডিএফে আছে।';
+    } else if (lowerQ.includes('বিদ্যুৎ') || lowerQ.includes('electricity')) {
+        return 'বিদ্যুৎ প্রবাহ, রোধ, ভোল্টেজ এবং ওহমের সূত্র (V=IR) নিয়ে আলোচনা। সার্কিট বিশ্লেষণ আমাদের কোর্সে শেখানো হয়েছে।';
+    } else if (lowerQ.includes('চুম্বক') || lowerQ.includes('magnet')) {
+        return 'চুম্বকের দুটি মেরু: উত্তর এবং দক্ষিণ। সমধর্মী মেরু বিকর্ষণ এবং বিপরীতধর্মী মেরু আকর্ষণ করে। তড়িৎ-চুম্বক নিয়েও বিস্তারিত আছে।';
+    } else if (lowerQ.includes('তরঙ্গ') || lowerQ.includes('wave')) {
+        return 'তরঙ্গ দুই প্রকার: অনুপ্রস্থ এবং অনুদৈর্ঘ্য তরঙ্গ। তরঙ্গদৈর্ঘ্য, কম্পাঙ্ক এবং বেগের সম্পর্ক (v = fλ) আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('শব্দ') || lowerQ.includes('sound')) {
+        return 'শব্দ একধরনের যান্ত্রিক তরঙ্গ যা মাধ্যমে সঞ্চালিত হয়। প্রতিধ্বনি, অনুরণন এবং শব্দের বেগ নিয়ে বিস্তারিত আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('চাপ') || lowerQ.includes('pressure')) {
+        return 'চাপ = বল / ক্ষেত্রফল। বায়ুচাপ, জলচাপ এবং আর্কিমিডিসের নীতি নিয়ে আলোচনা আমাদের পদার্থবিজ্ঞান কোর্সে আছে।';
+    }
+    
+    // বিজ্ঞান - রসায়ন
+    else if (lowerQ.includes('পরমাণু') || lowerQ.includes('atom')) {
+        return 'পরমাণু তিনটি কণা দিয়ে গঠিত: প্রোটন (+), নিউট্রন (নিরপেক্ষ) এবং ইলেকট্রন (-)। পরমাণু মডেল এবং ইলেকট্রন বিন্যাস আমাদের রসায়ন কোর্সে আছে।';
+    } else if (lowerQ.includes('অণু') || lowerQ.includes('molecule')) {
+        return 'অণু হলো দুই বা ততোধিক পরমাণুর সমন্বয়। একই মৌলের অণু (O₂, H₂) বা ভিন্ন মৌলের অণু (H₂O, CO₂) হতে পারে।';
+    } else if (lowerQ.includes('পর্যায় সারণী') || lowerQ.includes('periodic table')) {
+        return 'পর্যায় সারণীতে ১১৮টি মৌল আছে। মৌলগুলো পারমাণবিক সংখ্যা অনুযায়ী সাজানো। আমাদের "রসায়ন - পর্যায় সারণী" পিডিএফে সম্পূর্ণ তালিকা আছে।';
+    } else if (lowerQ.includes('রাসায়নিক বিক্রিয়া') || lowerQ.includes('chemical reaction')) {
+        return 'রাসায়নিক বিক্রিয়ায় নতুন পদার্থ তৈরি হয়। সংযোগ, বিয়োজন, প্রতিস্থাপন এবং দহন বিক্রিয়া আমাদের কোর্সে বিস্তারিত আছে।';
+    } else if (lowerQ.includes('অম্ল') || lowerQ.includes('acid')) {
+        return 'অম্ল টক স্বাদযুক্ত, নীল লিটমাসকে লাল করে এবং H⁺ আয়ন দেয়। সাধারণ অম্ল: HCl, H₂SO₄, HNO₃। pH মান ৭ এর কম।';
+    } else if (lowerQ.includes('ক্ষার') || lowerQ.includes('base')) {
+        return 'ক্ষার তিতো স্বাদযুক্ত, লাল লিটমাসকে নীল করে এবং OH⁻ আয়ন দেয়। সাধারণ ক্ষার: NaOH, KOH, Ca(OH)₂। pH মান ৭ এর বেশি।';
+    } else if (lowerQ.includes('জারণ') || lowerQ.includes('oxidation')) {
+        return 'জারণ প্রক্রিয়ায় অক্সিজেন যুক্ত হয় বা হাইড্রোজেন বিয়োজিত হয়। জারণ-বিজারণ বিক্রিয়া নিয়ে বিস্তারিত আমাদের রসায়ন কোর্সে আছে।';
+    } else if (lowerQ.includes('জৈব') || lowerQ.includes('organic')) {
+        return 'জৈব যৌগ কার্বন ভিত্তিক। হাইড্রোকার্বন, অ্যালকোহল, অ্যালডিহাইড, কিটোন, কার্বক্সিলিক অ্যাসিড ইত্যাদি নিয়ে বিস্তারিত আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('রাসায়নিক সূত্র') || lowerQ.includes('chemical formula')) {
+        return 'রাসায়নিক সূত্রে মৌল এবং তাদের সংখ্যা প্রকাশ করা হয়। যেমন: জলের সূত্র H₂O, গ্লুকোজের C₆H₁₂O₆। সূত্র লেখার নিয়ম আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('বিক্রিয়া সমীকরণ') || lowerQ.includes('equation balancing')) {
+        return 'রাসায়নিক সমীকরণে বিক্রিয়ক এবং উৎপাদ প্রকাশ করা হয়। সমীকরণ সমতা রক্ষার নিয়ম এবং অনুশীলনী আমাদের রসায়ন কোর্সে আছে।';
+    }
+    
+    // বিজ্ঞান - জীববিজ্ঞান
+    else if (lowerQ.includes('কোষ') || lowerQ.includes('cell')) {
+        return 'কোষ জীবের মৌলিক একক। উদ্ভিদ কোষে কোষ প্রাচীর এবং ক্লোরোপ্লাস্ট আছে। প্রাণী কোষে সেন্ট্রিওল আছে। "কোষ বিদ্যা" কোর্সে বিস্তারিত আছে।';
+    } else if (lowerQ.includes('কোষ বিভাজন') || lowerQ.includes('cell division')) {
+        return 'কোষ বিভাজন দুই প্রকার: মাইটোসিস (দেহকোষে) এবং মিয়োসিস (জননকোষে)। প্রতিটি প্রক্রিয়ার ধাপ এবং গুরুত্ব আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('সালোকসংশ্লেষণ') || lowerQ.includes('photosynthesis')) {
+        return 'সালোকসংশ্লেষণে উদ্ভিদ সূর্যালোক, CO₂ এবং জল ব্যবহার করে গ্লুকোজ এবং O₂ তৈরি করে। এর রাসায়নিক সমীকরণ এবং প্রক্রিয়া আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('শ্বসন') || lowerQ.includes('respiration')) {
+        return 'শ্বসন প্রক্রিয়ায় খাদ্য জারিত হয়ে শক্তি উৎপন্ন হয়। বায়বীয় এবং অবায়বীয় শ্বসন নিয়ে বিস্তারিত আমাদের জীববিজ্ঞান কোর্সে আছে।';
+    } else if (lowerQ.includes('ডিএনএ') || lowerQ.includes('dna')) {
+        return 'DNA (Deoxyribonucleic Acid) হলো বংশগতির উপাদান। Double helix গঠন এবং প্রতিলিপি তৈরির প্রক্রিয়া আমাদের আণবিক জীববিদ্যা কোর্সে আছে।';
+    } else if (lowerQ.includes('জিন') || lowerQ.includes('gene')) {
+        return 'জিন হলো DNA এর অংশ যা নির্দিষ্ট বৈশিষ্ট্য নিয়ন্ত্রণ করে। মেন্ডেলের সূত্র এবং বংশগতি নিয়ে বিস্তারিত আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('বাস্তুতন্ত্র') || lowerQ.includes('ecosystem')) {
+        return 'বাস্তুতন্ত্রে জীব এবং পরিবেশের পারস্পরিক সম্পর্ক আছে। খাদ্য শৃঙ্খল, খাদ্য জাল এবং শক্তি প্রবাহ নিয়ে আলোচনা আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('বিবর্তন') || lowerQ.includes('evolution')) {
+        return 'ডারউইনের প্রাকৃতিক নির্বাচন তত্ত্ব অনুযায়ী যোগ্যতমের বেঁচে থাকা। বিবর্তনের প্রমাণ এবং প্রক্রিয়া আমাদের জীববিজ্ঞান পিডিএফে আছে।';
+    } else if (lowerQ.includes('রক্ত') || lowerQ.includes('blood')) {
+        return 'রক্তে লোহিত কণিকা (O₂ পরিবহন), শ্বেত কণিকা (রোগ প্রতিরোধ) এবং অণুচক্রিকা (রক্ত জমাট) আছে। রক্ত গ্রুপ নিয়েও বিস্তারিত আছে।';
+    } else if (lowerQ.includes('পরিপাক') || lowerQ.includes('digestion')) {
+        return 'পরিপাকতন্ত্রে খাদ্য পরিপাক হয়ে পুষ্টি উপাদান শোষিত হয়। মুখ, পাকস্থলী, ক্ষুদ্রান্ত্র প্রভৃতি অঙ্গের ভূমিকা আমাদের কোর্সে আছে।';
+    }
+    
+    // ইতিহাস
+    else if (lowerQ.includes('মুক্তিযুদ্ধ') || lowerQ.includes('liberation war')) {
+        return '১৯৭১ সালের ২৬ মার্চ বাংলাদেশের স্বাধীনতা ঘোষণা এবং ১৬ ডিসেম্বর চূড়ান্ত বিজয়। ৯ মাসের রক্তক্ষয়ী যুদ্ধের বিস্তারিত ইতিহাস আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('ভাষা আন্দোলন') || lowerQ.includes('language movement')) {
+        return '১৯৫২ সালের ২১ ফেব্রুয়ারি মাতৃভাষার জন্য আন্দোলন। সালাম, রফিক, বরকতসহ শহীদদের আত্মত্যাগ আমাদের ইতিহাসে স্বর্ণাক্ষরে লেখা আছে।';
+    } else if (lowerQ.includes('বঙ্গবন্ধু') || lowerQ.includes('sheikh mujib')) {
+        return 'বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের স্থপতি এবং জাতির পিতা। ৭ মার্চের ভাষণ এবং তাঁর নেতৃত্ব নিয়ে বিস্তারিত আমাদের ইতিহাস কোর্সে আছে।';
+    } else if (lowerQ.includes('স্বাধীনতা') || lowerQ.includes('independence')) {
+        return '১৯৭১ সালের ২৬ মার্চ বাংলাদেশের স্বাধীনতা ঘোষণা। স্বাধীনতার পটভূমি, যুদ্ধ এবং বিজয় নিয়ে সম্পূর্ণ ইতিহাস আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('পাকিস্তান') || lowerQ.includes('pakistan')) {
+        return '১৯৪৭ সালে ভারত বিভাগের ফলে পাকিস্তান সৃষ্টি। পূর্ব পাকিস্তান (বর্তমান বাংলাদেশ) থেকে স্বাধীনতা পর্যন্ত ইতিহাস আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('ব্রিটিশ') || lowerQ.includes('british')) {
+        return 'ব্রিটিশ ঔপনিবেশিক শাসন ১৭৫৭-১৯৪৭ পর্যন্ত। পলাশীর যুদ্ধ, সিপাহী বিদ্রোহ এবং স্বাধীনতা আন্দোলন নিয়ে বিস্তারিত আছে।';
+    } else if (lowerQ.includes('মোগল') || lowerQ.includes('mughal')) {
+        return 'মোগল সাম্রাজ্য ১৫২৬-১৮৫৭ পর্যন্ত। আকবর, শাহজাহান, আওরঙ্গজেবসহ বিখ্যাত সম্রাটদের শাসনকাল আমাদের ইতিহাস কোর্সে আছে।';
+    } else if (lowerQ.includes('সুলতানি') || lowerQ.includes('sultanate')) {
+        return 'দিল্লি সুলতানি এবং বাংলার সুলতানদের শাসনকাল। ইখতিয়ার উদ্দিন মুহাম্মদ বিন বখতিয়ার খিলজি থেকে শুরু করে বিস্তারিত আছে।';
+    } else if (lowerQ.includes('প্রাচীন ভারত') || lowerQ.includes('ancient india')) {
+        return 'সিন্ধু সভ্যতা, বৈদিক যুগ, মৌর্য এবং গুপ্ত সাম্রাজ্য সহ প্রাচীন ভারতের ইতিহাস আমাদের "প্রাচীন ভারতের ইতিহাস" পিডিএফে আছে।';
+    } else if (lowerQ.includes('বিশ্বযুদ্ধ') || lowerQ.includes('world war')) {
+        return 'প্রথম বিশ্বযুদ্ধ (১৯১৪-১৯১৮) এবং দ্বিতীয় বিশ্বযুদ্ধ (১৯৩৯-১৯৪৫) এর কারণ, ঘটনা এবং ফলাফল আমাদের বিশ্ব ইতিহাস কোর্সে আছে।';
+    }
+    
+    // প্রযুক্তি
+    else if (lowerQ.includes('পাইথন') || lowerQ.includes('python')) {
+        return 'Python একটি সহজ এবং শক্তিশালী প্রোগ্রামিং ভাষা। Variables, Loops, Functions এবং Object-Oriented Programming শিখুন আমাদের "Python - শূন্য থেকে হিরো" কোর্সে।';
+    } else if (lowerQ.includes('এইচটিএমএল') || lowerQ.includes('html')) {
+        return 'HTML ওয়েব পেজের গঠন তৈরি করে। Tags, Elements, Attributes এবং Semantic HTML নিয়ে বিস্তারিত আমাদের "ওয়েব ডিজাইন" কোর্সে আছে।';
+    } else if (lowerQ.includes('সিএসএস') || lowerQ.includes('css')) {
+        return 'CSS দিয়ে ওয়েব পেজের স্টাইল করা হয়। Selectors, Box Model, Flexbox, Grid এবং Responsive Design শিখুন আমাদের কোর্সে।';
+    } else if (lowerQ.includes('জাভাস্ক্রিপ্ট') || lowerQ.includes('javascript')) {
+        return 'JavaScript ওয়েব পেজকে ইন্টারেক্টিভ করে। Variables, Functions, DOM Manipulation এবং Event Handling শিখুন আমাদের ওয়েব ডেভেলপমেন্ট কোর্সে।';
+    } else if (lowerQ.includes('ডেটা স্ট্রাকচার') || lowerQ.includes('data structure')) {
+        return 'Array, Linked List, Stack, Queue, Tree, Graph ইত্যাদি ডেটা স্ট্রাকচার। প্রতিটির implementation এবং ব্যবহার আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('অ্যালগরিদম') || lowerQ.includes('algorithm')) {
+        return 'Sorting (Bubble, Merge, Quick), Searching (Linear, Binary), এবং Dynamic Programming অ্যালগরিদম আমাদের কোর্সে বিস্তারিত আছে।';
+    } else if (lowerQ.includes('কম্পিউটার') || lowerQ.includes('computer')) {
+        return 'কম্পিউটারের মৌলিক অংশ: Hardware (CPU, RAM, Storage) এবং Software (Operating System, Applications)। বিস্তারিত "কম্পিউটার বেসিক" কোর্সে আছে।';
+    } else if (lowerQ.includes('নেটওয়ার্ক') || lowerQ.includes('network')) {
+        return 'কম্পিউটার নেটওয়ার্কে LAN, WAN, Internet, TCP/IP, DNS নিয়ে আলোচনা। নেটওয়ার্কিং এর মূল ধারণা আমাদের পিডিএফে আছে।';
+    } else if (lowerQ.includes('ডেটাবেস') || lowerQ.includes('database')) {
+        return 'Database এ ডেটা সংরক্ষণ এবং পরিচালনা করা হয়। SQL commands, Table design এবং Queries নিয়ে বিস্তারিত আমাদের কোর্সে আছে।';
+    } else if (lowerQ.includes('সাইবার নিরাপত্তা') || lowerQ.includes('cybersecurity')) {
+        return 'সাইবার নিরাপত্তায় পাসওয়ার্ড সুরক্ষা, Encryption, Firewall এবং নিরাপদ ইন্টারনেট ব্যবহার নিয়ে আলোচনা আমাদের প্রযুক্তি কোর্সে আছে।';
+    }
+    
+    // সাধারণ প্রশ্ন
+    else if (lowerQ.includes('কিভাবে') || lowerQ.includes('how')) {
+        return 'আপনি উপরের সার্চ বক্সে যেকোনো বিষয় লিখে খুঁজতে পারেন, অথবা বিষয় অনুযায়ী ব্রাউজ করতে পারেন। প্রতিটি রিসোর্সে ডাউনলোড এবং দেখার অপশন রয়েছে। সব কন্টেন্ট অফলাইনে কাজ করে।';
+    } else if (lowerQ.includes('কোথায়') || lowerQ.includes('where')) {
+        return 'আপনি যে বিষয় খুঁজছেন তা উপরের ক্যাটাগরিতে (বাংলা, ইংরেজি, গণিত, বিজ্ঞান, ইতিহাস, প্রযুক্তি) ক্লিক করে খুঁজে পাবেন। অথবা সার্চ বক্সে লিখুন।';
+    } else if (lowerQ.includes('কখন') || lowerQ.includes('when')) {
+        return 'আপনি যেকোনো সময় আমাদের রিসোর্স ব্যবহার করতে পারেন। সব কন্টেন্ট অফলাইনে কাজ করে, তাই ইন্টারনেট ছাড়াই ২৪/৭ পড়াশোনা করতে পারবেন।';
+    } else if (lowerQ.includes('কেন') || lowerQ.includes('why')) {
+        return 'জ্ঞান তরী অফলাইন শিক্ষার জন্য তৈরি করা হয়েছে যাতে ইন্টারনেট সংযোগ ছাড়াই সবাই মানসম্মত শিক্ষা উপকরণ পেতে পারে। বিশেষত প্রত্যন্ত অঞ্চলের শিক্ষার্থীদের জন্য।';
+    } else if (lowerQ.includes('কত') || lowerQ.includes('how many')) {
+        return 'আমাদের কাছে ৫০০০+ ভিডিও, ৫০+ পিডিএফ বই এবং ২০+ ইন্টারেক্টিভ কুইজ আছে। সব মিলিয়ে ১০০০+ শিক্ষার্থী এই প্ল্যাটফর্ম ব্যবহার করছে।';
+    } else if (lowerQ.includes('সাহায্য') || lowerQ.includes('help')) {
+        return 'আপনি যেকোনো বিষয়ে সাহায্য চাইতে পারেন। বিষয় নির্বাচন, রিসোর্স ডাউনলোড বা পড়াশোনা সংক্রান্ত যেকোনো প্রশ্ন করুন, আমি সাহায্য করব।';
+    } else if (lowerQ.includes('ধন্যবাদ') || lowerQ.includes('thanks')) {
+        return 'আপনাকেও ধন্যবাদ! জ্ঞান তরী ব্যবহার করার জন্য। পড়াশোনায় সফল হোন এবং নতুন কিছু শিখতে থাকুন। 📚';
+    } else if (lowerQ.includes('হ্যালো') || lowerQ.includes('hello') || lowerQ.includes('হাই')) {
+        return 'হ্যালো! আমি জ্ঞান তরীর AI সহায়ক। আপনাকে কীভাবে সাহায্য করতে পারি? বাংলা, ইংরেজি, গণিত, বিজ্ঞান, ইতিহাস বা প্রযুক্তি - যেকোনো বিষয়ে প্রশ্ন করতে পারেন।';
+    } else {
+        return 'আপনার প্রশ্নটি আকর্ষণীয়! আমি বাংলা, ইংরেজি, গণিত, বিজ্ঞান, ইতিহাস এবং প্রযুক্তি বিষয়ে সাহায্য করতে পারি। উপরের বিষয়গুলো দেখুন অথবা আরও নির্দিষ্ট প্রশ্ন করুন।';
+    }
+}
+        // Auto-resize textarea
+        const chatInput = document.getElementById('chatInput');
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+        });
+
+        // Enter to send
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
